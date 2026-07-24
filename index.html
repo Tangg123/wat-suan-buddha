@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>หนังสือทำวัตรสวดมนต์ | วัดสวนพุทธธรรมคุณ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown-dark:  #2C1503;
+    --brown-mid:   #6B3A1F;
+    --brown-light: #A0622A;
+    --gold-deep:   #B8860B;
+    --gold-bright: #D4A017;
+    --gold-pale:   #E8C96A;
+    --cream-dark:  #E8D5B0;
+    --cream-mid:   #F2E8CC;
+    --cream-light: #FBF5E6;
+    --cream-white: #FEFCF5;
+    --shadow:      rgba(44,21,3,0.18);
+    --hl-bg:       rgba(212,160,23,0.22);
+    --hl-border:   #D4A017;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  /* iOS safe area for notch/home bar */
+  body { padding-bottom: env(safe-area-inset-bottom, 0); }
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--cream-light);
+    color: var(--brown-dark);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 0%,  rgba(212,160,23,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(107,58,31,0.07)  0%, transparent 50%);
+  }
+
+  /* ── FRAME ── */
+  .page-frame  { max-width:860px; margin:0 auto; padding:12px; }
+  .inner-frame { border:2px solid var(--gold-deep); border-radius:2px; padding:6px; position:relative; }
+  .inner-frame::before { content:''; position:absolute; inset:5px; border:1px solid var(--gold-pale); border-radius:1px; pointer-events:none; }
+  .corner     { position:absolute; width:32px; height:32px; z-index:2; }
+  .corner svg { width:100%; height:100%; }
+  .corner-tl  { top:-2px;    left:-2px;  }
+  .corner-tr  { top:-2px;    right:-2px; transform:scaleX(-1); }
+  .corner-bl  { bottom:-2px; left:-2px;  transform:scaleY(-1); }
+  .corner-br  { bottom:-2px; right:-2px; transform:scale(-1,-1); }
+
+  /* ── HEADER ── */
+  .site-header { background:linear-gradient(180deg,var(--brown-dark) 0%,var(--brown-mid) 60%,var(--brown-light) 100%); padding:36px 24px 28px; text-align:center; position:relative; overflow:hidden; }
+  .site-header::before { content:''; position:absolute; inset:0; background-image:repeating-linear-gradient(45deg,transparent,transparent 14px,rgba(212,160,23,.04) 14px,rgba(212,160,23,.04) 16px); }
+  .header-lotus { font-size:2rem; margin-bottom:6px; animation:floatLotus 4s ease-in-out infinite; display:block; filter:drop-shadow(0 2px 6px rgba(212,160,23,.6)); }
+  @keyframes floatLotus { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  .temple-name  { font-family:'Noto Serif Thai',serif; font-size:clamp(1.1rem,3vw,1.45rem); font-weight:400; color:var(--gold-pale); letter-spacing:.12em; margin-bottom:6px; text-shadow:0 1px 8px rgba(0,0,0,.5); }
+  .book-title   { font-family:'Noto Serif Thai',serif; font-size:clamp(1.6rem,5vw,2.4rem); font-weight:700; color:var(--gold-bright); text-shadow:0 0 20px rgba(212,160,23,.4),0 2px 4px rgba(0,0,0,.5); line-height:1.3; margin-bottom:12px; }
+  .divider-gold { display:flex; align-items:center; gap:10px; justify-content:center; margin:10px 0; }
+  .divider-gold span { color:var(--gold-bright); font-size:1.1rem; }
+  .divider-gold::before,.divider-gold::after { content:''; flex:1; max-width:120px; height:1px; background:linear-gradient(90deg,transparent,var(--gold-deep),transparent); }
+  .header-subtitle { font-size:.92rem; color:var(--cream-dark); opacity:.8; letter-spacing:.06em; }
+
+  /* ── NAV ── */
+  .nav-section { background:var(--brown-dark); display:flex; justify-content:center; border-bottom:2px solid var(--gold-deep); }
+  .nav-tabs    { display:flex; list-style:none; width:100%; max-width:600px; }
+  .nav-tabs li { flex:1; }
+  .nav-tabs button { width:100%; padding:14px 8px; background:none; border:none; border-bottom:3px solid transparent; color:var(--cream-dark); font-family:'Noto Serif Thai',serif; font-size:.95rem; font-weight:500; cursor:pointer; transition:all .25s; letter-spacing:.04em; display:flex; align-items:center; justify-content:center; gap:6px; min-height:48px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .nav-tabs button:hover { color:var(--gold-bright); background:rgba(212,160,23,.07); }
+  .nav-tabs button.active { color:var(--gold-bright); border-bottom-color:var(--gold-bright); background:rgba(212,160,23,.1); text-shadow:0 0 8px rgba(212,160,23,.4); }
+
+  /* ── MAIN ── */
+  .main-content  { padding:28px 20px 40px; background:var(--cream-white); }
+  .section-panel { display:none; }
+  .section-panel.active { display:block; animation:fadeIn .4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-heading .eyebrow { font-size:.78rem; letter-spacing:.18em; color:var(--brown-light); text-transform:uppercase; margin-bottom:6px; }
+  .section-heading { text-align:center; margin-bottom:28px; }
+  .section-heading h2 { font-family:'Noto Serif Thai',serif; font-size:clamp(1.3rem,4vw,1.8rem); font-weight:700; color:var(--brown-dark); margin-bottom:10px; }
+  .ornament-line { display:flex; align-items:center; gap:8px; justify-content:center; color:var(--gold-deep); font-size:.9rem; }
+  .ornament-line::before { content:''; width:60px; height:1px; background:linear-gradient(90deg,transparent,var(--gold-deep)); }
+  .ornament-line::after  { content:''; width:60px; height:1px; background:linear-gradient(90deg,var(--gold-deep),transparent); }
+
+  /* ── CARD ── */
+  .chant-card { background:var(--cream-white); border:1px solid var(--cream-dark); border-radius:4px; margin-bottom:28px; box-shadow:0 2px 12px var(--shadow); overflow:hidden; position:relative; }
+  .chant-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--gold-bright),var(--brown-light)); }
+
+  .card-header { padding:18px 22px 14px 28px; background:linear-gradient(135deg,#fdf3e0 0%,#f9ecd0 100%); border-bottom:1px solid var(--cream-dark); display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .card-header-left { flex:1; }
+  .card-number   { font-size:.72rem; letter-spacing:.14em; color:var(--gold-deep); text-transform:uppercase; margin-bottom:4px; font-weight:600; }
+  .card-title    { font-family:'Noto Serif Thai',serif; font-size:clamp(1rem,2.5vw,1.2rem); font-weight:700; color:var(--brown-dark); line-height:1.4; }
+  .card-subtitle { font-size:.82rem; color:var(--brown-light); margin-top:3px; }
+  .card-actions  { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+
+  /* ── BUTTONS ── */
+  .btn-action { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border:1px solid var(--gold-deep); border-radius:2px; font-family:'Sarabun',sans-serif; font-size:.82rem; font-weight:600; cursor:pointer; transition:all .22s; white-space:nowrap; letter-spacing:.04em; min-height:44px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .btn-translate { background:var(--brown-dark); color:var(--gold-pale); }
+  .btn-translate:hover { background:var(--brown-mid); color:var(--gold-bright); border-color:var(--gold-bright); box-shadow:0 0 10px rgba(212,160,23,.25); }
+  .btn-translate.active { background:var(--gold-deep); color:var(--brown-dark); border-color:var(--gold-bright); }
+  .btn-translate.active .btn-icon { transform:rotate(180deg); }
+  .btn-icon { font-size:.9rem; transition:transform .22s; }
+
+  .btn-karaoke { background:transparent; color:var(--brown-mid); border-color:var(--brown-light); }
+  .btn-karaoke:hover { background:var(--brown-dark); color:var(--gold-pale); border-color:var(--gold-deep); }
+  .btn-karaoke.active { background:#1a3a1a; color:#7FD47F; border-color:#4CAF50; box-shadow:0 0 10px rgba(76,175,80,.2); }
+
+  /* ── YOUTUBE PANEL ── */
+  .yt-panel { display:none; padding:16px 28px; background:#0f0a03; border-bottom:1px solid var(--gold-deep); }
+  .yt-panel.show { display:block; animation:fadeIn .3s ease; }
+
+  .yt-url-row { display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+  .yt-url-label { font-size:.78rem; font-weight:700; color:var(--gold-pale); letter-spacing:.08em; white-space:nowrap; }
+  .yt-url-input { flex:1; min-width:180px; padding:7px 10px; background:rgba(255,255,255,.07); border:1px solid var(--gold-deep); border-radius:2px; color:var(--gold-pale); font-family:'Sarabun',sans-serif; font-size:.82rem; outline:none; transition:border .2s; }
+  .yt-url-input::placeholder { color:rgba(232,201,106,.35); }
+  .yt-url-input:focus { border-color:var(--gold-bright); background:rgba(255,255,255,.11); }
+  .btn-yt-load { padding:7px 14px; background:var(--gold-deep); color:var(--brown-dark); border:none; border-radius:2px; font-size:.8rem; font-weight:700; cursor:pointer; transition:all .2s; white-space:nowrap; }
+  .btn-yt-load:hover { background:var(--gold-bright); }
+
+  .yt-embed-wrap { position:relative; padding-bottom:56.25%; height:0; border-radius:3px; overflow:hidden; border:1px solid #333; display:none; }
+  .yt-embed-wrap.show { display:block; }
+  .yt-embed-wrap iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
+
+  .yt-tip { font-size:.75rem; color:rgba(232,201,106,.55); margin-top:8px; }
+
+  /* ── KARAOKE CONTROLS ── */
+  .karaoke-controls { display:none; padding:11px 28px; background:#f0e8d4; border-bottom:1px solid var(--cream-dark); gap:10px; align-items:center; flex-wrap:wrap; }
+  .karaoke-controls.show { display:flex; }
+  .kc-label { font-size:.78rem; font-weight:600; color:var(--brown-mid); letter-spacing:.08em; }
+  .kc-speed-group { display:flex; gap:4px; }
+  .btn-speed { padding:5px 10px; background:var(--cream-mid); border:1px solid var(--cream-dark); border-radius:2px; font-size:.75rem; font-weight:600; color:var(--brown-mid); cursor:pointer; transition:all .2s; min-height:38px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .btn-speed.active { background:var(--brown-dark); color:var(--gold-pale); border-color:var(--gold-deep); }
+  .btn-speed:hover:not(.active) { background:var(--cream-dark); }
+  .kc-sep { width:1px; height:20px; background:var(--cream-dark); }
+  .btn-play-stop { display:inline-flex; align-items:center; gap:6px; padding:6px 16px; background:var(--brown-dark); color:var(--gold-pale); border:1px solid var(--gold-deep); border-radius:2px; font-size:.82rem; font-weight:700; cursor:pointer; transition:all .22s; min-height:40px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .btn-play-stop:hover { background:var(--brown-mid); color:var(--gold-bright); }
+  .btn-play-stop.playing { background:#1a3a1a; color:#7FD47F; border-color:#4CAF50; }
+  .btn-reset { padding:6px 12px; background:transparent; color:var(--brown-light); border:1px solid var(--cream-dark); border-radius:2px; font-size:.78rem; cursor:pointer; transition:all .2s; min-height:40px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .btn-reset:hover { background:var(--cream-mid); color:var(--brown-dark); }
+  .kc-progress-group { display:flex; align-items:center; gap:8px; flex:1; min-width:140px; }
+  .kc-progress-bar  { flex:1; height:4px; background:var(--cream-dark); border-radius:2px; overflow:hidden; }
+  .kc-progress-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright)); border-radius:2px; transition:width .3s linear; }
+  .kc-counter { font-size:.75rem; color:var(--brown-light); white-space:nowrap; }
+
+  /* ── CHANT TEXT ── */
+  .card-body  { padding:22px 28px; }
+  .chant-text { font-family:'Noto Serif Thai',serif; font-size:clamp(1rem,3.5vw,1.12rem); line-height:2.3; color:var(--brown-dark); }
+  .chant-line { display:block; padding:3px 8px; border-radius:3px; transition:background .25s,border-left .25s,color .25s; border-left:3px solid transparent; margin-left:-11px; }
+  .chant-line.pali    { color:var(--brown-mid); }
+  .chant-line.hl-bold { font-weight:600; color:var(--brown-dark); }
+
+  .chant-line.karaoke-active {
+    background:var(--hl-bg); border-left:3px solid var(--hl-border);
+    color:var(--brown-dark) !important; font-weight:600;
+    box-shadow:0 0 0 1px rgba(212,160,23,.15);
+    animation:pulse-line .6s ease;
+  }
+  @keyframes pulse-line { 0%{background:rgba(212,160,23,.42)} 100%{background:var(--hl-bg)} }
+  .chant-line.karaoke-done { color:var(--brown-light) !important; opacity:.55; }
+
+  /* ── TRANSLATION ── */
+  .translation-wrap { max-height:0; overflow:hidden; transition:max-height .5s cubic-bezier(.4,0,.2,1),opacity .4s ease; opacity:0; }
+  .translation-wrap.open { max-height:900px; opacity:1; }
+  .translation-body { margin:0 28px 22px; padding:18px 20px; background:linear-gradient(135deg,#f6edda,#f0e5c8); border:1px solid var(--cream-dark); border-left:3px solid var(--gold-deep); border-radius:2px; }
+  .translation-body::before { content:'📜 คำแปล'; display:block; font-size:.74rem; letter-spacing:.14em; font-weight:700; color:var(--gold-deep); margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed var(--cream-dark); text-transform:uppercase; }
+  .translation-text { font-size:clamp(.88rem,2vw,.96rem); line-height:1.95; color:var(--brown-mid); }
+  .translation-text p { margin-bottom:6px; }
+  .translation-text strong { color:var(--brown-dark); }
+
+  /* ── COMING SOON ── */
+  .coming-soon { text-align:center; padding:60px 20px; color:var(--brown-light); }
+  .coming-soon .cs-icon { font-size:3rem; margin-bottom:14px; opacity:.5; }
+  .coming-soon h3 { font-family:'Noto Serif Thai',serif; font-size:1.2rem; color:var(--brown-mid); margin-bottom:8px; }
+  .coming-soon p  { font-size:.9rem; opacity:.7; }
+
+  /* ── FOOTER ── */
+  .site-footer { background:var(--brown-dark); text-align:center; padding:20px; color:var(--cream-dark); font-size:.8rem; letter-spacing:.06em; border-top:2px solid var(--gold-deep); }
+  .site-footer span { color:var(--gold-pale); }
+
+  /* ── PARTICLES & PROGRESS ── */
+  .particles { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .particle  { position:absolute; background:var(--gold-bright); border-radius:50%; opacity:0; animation:pdrift var(--d) linear var(--dl) infinite; }
+  @keyframes pdrift { 0%{transform:translateY(100vh) scale(0);opacity:0} 10%{opacity:.4} 90%{opacity:.15} 100%{transform:translateY(-10vh) scale(1);opacity:0} }
+  .scroll-progress { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright)); width:0%; z-index:999; box-shadow:0 0 8px rgba(212,160,23,.6); }
+
+  /* ── TABLE OF CONTENTS ── */
+  .toc-section {
+    background: linear-gradient(135deg, #fdf6e9 0%, #f5e8cc 100%);
+    border-bottom: 2px solid var(--gold-deep);
+    padding: 28px 28px 24px;
+  }
+  .toc-heading {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--brown-dark); letter-spacing: .1em;
+    margin-bottom: 18px; cursor: pointer; user-select: none;
+  }
+  .toc-heading::before { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold-deep)); }
+  .toc-heading::after  { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--gold-deep),transparent); }
+  .toc-toggle-icon { font-size:.8rem; transition: transform .3s; color:var(--gold-deep); }
+  .toc-toggle-icon.open { transform: rotate(180deg); }
+
+  .toc-body { display: none; }
+  .toc-body.open { display: block; animation: fadeIn .3s ease; }
+
+  .toc-group { margin-bottom: 18px; }
+  .toc-group:last-child { margin-bottom: 0; }
+  .toc-group-title {
+    font-size: .72rem; font-weight: 700; letter-spacing: .18em;
+    color: var(--gold-deep); text-transform: uppercase;
+    margin-bottom: 10px; padding-bottom: 6px;
+    border-bottom: 1px dashed var(--cream-dark);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .toc-item {
+    display: flex; align-items: baseline; gap: 0;
+    font-family: 'Noto Serif Thai', serif;
+    font-size: .92rem;
+  }
+  .toc-num {
+    font-size: .72rem; font-weight: 700; color: var(--gold-deep);
+    min-width: 28px; letter-spacing: .06em;
+  }
+  .toc-dots {
+    flex: 1; border-bottom: 1px dotted var(--cream-dark);
+    margin: 0 8px; position: relative; top: -4px;
+  }
+  .toc-link {
+    color: var(--brown-mid); text-decoration: none;
+    font-weight: 500; transition: color .2s;
+    padding: 4px 8px; border-radius: 2px;
+    display: flex; align-items: center; gap: 8px;
+    flex: 1;
+  }
+  .toc-link:hover { color: var(--brown-dark); background: rgba(212,160,23,.1); }
+  .toc-link:hover .toc-arrow { opacity: 1; transform: translateX(3px); }
+  .toc-subtitle-small { font-size: .75rem; color: var(--brown-light); font-weight: 400; }
+  .toc-arrow { font-size: .7rem; color: var(--gold-deep); opacity: 0; transition: all .2s; margin-left: auto; }
+  .toc-badge {
+    font-size: .65rem; padding: 1px 6px; border-radius: 10px;
+    background: var(--brown-dark); color: var(--gold-pale);
+    font-family: 'Sarabun', sans-serif; font-weight: 600;
+    letter-spacing: .04em; white-space: nowrap;
+  }
+  .toc-badge.soon { background: var(--cream-dark); color: var(--brown-light); }
+
+  /* ══════════════════════════════════════════
+     RESPONSIVE — iPad (768–1024px)
+  ══════════════════════════════════════════ */
+  @media (max-width:1024px) {
+    .page-frame  { padding:8px; }
+    .toc-section { padding:22px 20px 18px; }
+    .main-content { padding:22px 16px 36px; }
+    .card-header  { padding:16px 18px 12px 24px; }
+    .card-body    { padding:20px 24px; }
+    .translation-body { margin:0 24px 18px; }
+    .yt-panel,.karaoke-controls { padding:12px 24px; }
+    .chant-line   { margin-left:-8px; }
+    .chant-text   { font-size:1.05rem; line-height:2.2; }
+  }
+
+  /* ══════════════════════════════════════════
+     RESPONSIVE — Mobile (max 600px)
+  ══════════════════════════════════════════ */
+  @media (max-width:600px) {
+    /* frame — ไม่มีกรอบ ขอบจอเต็ม */
+    .page-frame   { padding:0; }
+    .inner-frame  { border:none; padding:0; }
+    .inner-frame::before, .corner { display:none; }
+
+    /* header */
+    .site-header  { padding:24px 16px 20px; }
+    .header-lotus { font-size:1.6rem; }
+    .temple-name  { font-size:1rem; letter-spacing:.06em; }
+    .book-title   { font-size:1.5rem; }
+    .header-subtitle { font-size:.8rem; }
+
+    /* nav tabs — ตัวเล็กลง ไม่มี gap มาก */
+    .nav-tabs button { padding:11px 4px; font-size:.82rem; gap:3px; }
+
+    /* TOC */
+    .toc-section  { padding:16px 14px 14px; }
+    .toc-heading  { font-size:.88rem; }
+    .toc-link     { font-size:.86rem; padding:5px 4px; }
+    .toc-subtitle-small { display:none; } /* ซ่อนบน mobile เพื่อความกระชับ */
+
+    /* card header — stack ปุ่มลงล่าง */
+    .card-header  { padding:14px 14px 12px 20px; flex-direction:column; gap:10px; }
+    .card-actions { width:100%; justify-content:flex-end; }
+    .btn-action   { padding:8px 12px; font-size:.8rem; flex:1; justify-content:center; }
+
+    /* card body */
+    .card-body    { padding:16px 14px; }
+    .chant-text   { font-size:1rem; line-height:2.15; }
+    .chant-line   { margin-left:-3px; padding:4px 6px; }
+
+    /* translation */
+    .translation-body { margin:0 14px 16px; padding:14px 14px; }
+    .translation-text { font-size:.88rem; line-height:1.85; }
+
+    /* YouTube panel */
+    .yt-panel     { padding:12px 14px; }
+    .yt-url-row   { flex-direction:column; align-items:stretch; gap:8px; }
+    .yt-url-label { font-size:.76rem; }
+    .yt-url-input { min-width:unset; width:100%; font-size:.82rem; }
+    .btn-yt-load  { width:100%; padding:10px; font-size:.85rem; }
+
+    /* karaoke controls — 2 แถว */
+    .karaoke-controls { padding:10px 14px; gap:8px; }
+    .kc-sep       { display:none; }
+    .kc-label     { width:100%; }
+    .kc-speed-group { flex:1; }
+    .btn-speed    { flex:1; padding:7px 6px; font-size:.78rem; }
+    .btn-play-stop { flex:1; padding:8px 10px; font-size:.82rem; justify-content:center; }
+    .btn-reset    { padding:8px 10px; }
+    .kc-progress-group { width:100%; }
+
+    /* main */
+    .main-content { padding:16px 10px 32px; }
+    .section-heading h2 { font-size:1.2rem; }
+    .section-heading .eyebrow { font-size:.7rem; }
+
+    /* coming soon */
+    .coming-soon  { padding:40px 16px; }
+  }
+
+  /* ══════════════════════════════════════════
+     RESPONSIVE — Small mobile (max 380px)
+  ══════════════════════════════════════════ */
+  @media (max-width:380px) {
+    .book-title   { font-size:1.25rem; }
+    .nav-tabs button { font-size:.75rem; padding:10px 2px; }
+    .btn-action   { font-size:.75rem; padding:7px 8px; }
+    .chant-text   { font-size:.95rem; }
+    .card-number  { font-size:.65rem; }
+  }
+
+  /* ── reduced motion ── */
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="particles" aria-hidden="true" id="particles"></div>
+
+<div class="page-frame"><div class="inner-frame">
+
+  <!-- corners -->
+  <div class="corner corner-tl"><svg viewBox="0 0 32 32" fill="none"><path d="M2 30 Q2 2 30 2" stroke="#B8860B" stroke-width="1.5"/><circle cx="6" cy="6" r="2.5" fill="#D4A017"/><circle cx="2" cy="2" r="1.5" fill="#B8860B"/><path d="M8 2 Q5 5 2 8" stroke="#B8860B" stroke-width="0.8"/></svg></div>
+  <div class="corner corner-tr"><svg viewBox="0 0 32 32" fill="none"><path d="M2 30 Q2 2 30 2" stroke="#B8860B" stroke-width="1.5"/><circle cx="6" cy="6" r="2.5" fill="#D4A017"/><circle cx="2" cy="2" r="1.5" fill="#B8860B"/><path d="M8 2 Q5 5 2 8" stroke="#B8860B" stroke-width="0.8"/></svg></div>
+  <div class="corner corner-bl"><svg viewBox="0 0 32 32" fill="none"><path d="M2 30 Q2 2 30 2" stroke="#B8860B" stroke-width="1.5"/><circle cx="6" cy="6" r="2.5" fill="#D4A017"/><circle cx="2" cy="2" r="1.5" fill="#B8860B"/><path d="M8 2 Q5 5 2 8" stroke="#B8860B" stroke-width="0.8"/></svg></div>
+  <div class="corner corner-br"><svg viewBox="0 0 32 32" fill="none"><path d="M2 30 Q2 2 30 2" stroke="#B8860B" stroke-width="1.5"/><circle cx="6" cy="6" r="2.5" fill="#D4A017"/><circle cx="2" cy="2" r="1.5" fill="#B8860B"/><path d="M8 2 Q5 5 2 8" stroke="#B8860B" stroke-width="0.8"/></svg></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <span class="header-lotus">🪷</span>
+    <div class="temple-name">วัดสวนพุทธธรรมคุณ</div>
+    <h1 class="book-title">หนังสือทำวัตรสวดมนต์</h1>
+    <div class="divider-gold"><span>❖</span></div>
+    <p class="header-subtitle">สำหรับพุทธศาสนิกชน ใช้ประกอบการสวดมนต์ภาวนา</p>
+  </header>
+
+  <!-- NAV -->
+  <nav class="nav-section">
+    <ul class="nav-tabs" role="tablist">
+      <li><button class="active" role="tab" onclick="switchTab('morning',this)">🌅 ทำวัตรเช้า</button></li>
+      <li><button role="tab" onclick="switchTab('evening',this)">🌙 ทำวัตรเย็น</button></li>
+      <li><button role="tab" onclick="switchTab('special',this)">✨ บทพิเศษ</button></li>
+    </ul>
+  </nav>
+
+  <!-- ═══ TABLE OF CONTENTS ═══ -->
+  <div class="toc-section">
+    <div class="toc-heading" onclick="toggleTOC(this)">
+      <span>📋 สารบัญ</span>
+      <span class="toc-toggle-icon open">▲</span>
+    </div>
+    <div class="toc-body open" id="toc-body">
+
+      <!-- ทำวัตรเช้า -->
+      <div class="toc-group">
+        <div class="toc-group-title">🌅 ทำวัตรเช้า</div>
+        <ul class="toc-list">
+          <li class="toc-item">
+            <a class="toc-link" href="#card-c1" onclick="switchTab('morning',document.querySelector('.nav-tabs button'))">
+              <span class="toc-num">๑</span>
+              <span>ตังขะณิกะปัจจะเวกขะณะวิธี
+                <span class="toc-subtitle-small">วิธีพิจารณาปัจจัยสี่ในขณะนั้น</span>
+              </span>
+              <span class="toc-arrow">›</span>
+            </a>
+          </li>
+          <li class="toc-item">
+            <a class="toc-link" href="#card-c2" onclick="switchTab('morning',document.querySelector('.nav-tabs button'))">
+              <span class="toc-num">๒</span>
+              <span>พุทธาภิถุติ
+                <span class="toc-subtitle-small">บทสรรเสริญพระพุทธเจ้า</span>
+              </span>
+              <span class="toc-arrow">›</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ทำวัตรเย็น -->
+      <div class="toc-group">
+        <div class="toc-group-title">🌙 ทำวัตรเย็น</div>
+        <ul class="toc-list">
+          <li class="toc-item">
+            <a class="toc-link" href="#" onclick="switchTab('evening',document.querySelectorAll('.nav-tabs button')[1]);return false;">
+              <span class="toc-num">—</span>
+              <span>บทสวดมนต์ภาคเย็น
+                <span class="toc-subtitle-small">กำลังเพิ่มเนื้อหา</span>
+              </span>
+              <span class="toc-badge soon">เร็วๆ นี้</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- บทพิเศษ -->
+      <div class="toc-group">
+        <div class="toc-group-title">✨ บทพิเศษ</div>
+        <ul class="toc-list">
+          <li class="toc-item">
+            <a class="toc-link" href="#" onclick="switchTab('special',document.querySelectorAll('.nav-tabs button')[2]);return false;">
+              <span class="toc-num">—</span>
+              <span>บทสวดมนต์พิเศษ
+                <span class="toc-subtitle-small">กำลังเพิ่มเนื้อหา</span>
+              </span>
+              <span class="toc-badge soon">เร็วๆ นี้</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div><!-- /toc-body -->
+  </div><!-- /toc-section -->
+
+  <main class="main-content">
+
+    <!-- ═══════════════ MORNING ═══════════════ -->
+    <section id="panel-morning" class="section-panel active">
+      <div class="section-heading">
+        <p class="eyebrow">ทำวัตรเช้า · Morning Chanting</p>
+        <h2>บทสวดมนต์ภาคเช้า</h2>
+        <div class="ornament-line">❧</div>
+      </div>
+
+      <!-- ─── CARD 1 ─── -->
+      <article class="chant-card" data-card="c1" id="card-c1">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-number">บทที่ ๑ · Morning ๑</div>
+            <h3 class="card-title">ตังขะณิกะปัจจะเวกขะณะวิธี</h3>
+            <p class="card-subtitle">วิธีพิจารณาปัจจัยสี่ในขณะนั้น</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn-action btn-karaoke" onclick="toggleKaraoke('c1',this)">🎵 คาราโอเกะ</button>
+            <button class="btn-action btn-translate" onclick="toggleTranslate(this)"><span class="btn-icon">▾</span> คำแปล</button>
+          </div>
+        </div>
+
+        <!-- YouTube panel -->
+        <div class="yt-panel" id="ytp-c1">
+          <div class="yt-url-row">
+            <span class="yt-url-label">▶ YouTube:</span>
+            <input class="yt-url-input" id="ytu-c1" type="text"
+                   placeholder="วาง URL YouTube เช่น https://youtu.be/LZfSp-Wq8eA">
+            <button class="btn-yt-load" onclick="loadYT('c1')">โหลดวิดีโอ</button>
+          </div>
+          <div class="yt-embed-wrap" id="ytw-c1">
+            <iframe id="ytf-c1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p class="yt-tip">💡 เปิดวิดีโอก่อน แล้วกด "เริ่มสวด" — ไฮไลต์จะเดินตามเสียงสวดครับ</p>
+        </div>
+
+        <!-- Karaoke controls -->
+        <div class="karaoke-controls" id="kc-c1">
+          <span class="kc-label">⏱ ความเร็ว:</span>
+          <div class="kc-speed-group">
+            <button class="btn-speed"       onclick="setSpeed('c1',3500,this)">ช้า</button>
+            <button class="btn-speed active" onclick="setSpeed('c1',2500,this)">กลาง</button>
+            <button class="btn-speed"       onclick="setSpeed('c1',1600,this)">เร็ว</button>
+          </div>
+          <div class="kc-sep"></div>
+          <button class="btn-play-stop" id="pb-c1" onclick="togglePlay('c1')">▶ เริ่มสวด</button>
+          <button class="btn-reset"           onclick="resetKaraoke('c1')">↺ รีเซ็ต</button>
+          <div class="kc-sep"></div>
+          <div class="kc-progress-group">
+            <div class="kc-progress-bar"><div class="kc-progress-fill" id="pf-c1"></div></div>
+            <span class="kc-counter" id="pc-c1">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="chant-text" id="ln-c1">
+            <span class="chant-line hl-bold">หันทะ มะยัง ตังขะณิกะปัจจะเวกขะณะปาฐัง ภะณามะ เส ฯ</span>
+            <span class="chant-line pali">ปะฏิสังขา โยนิโส จีวะรัง ปะฏิเสวามิ,</span>
+            <span class="chant-line pali">ยาวะเทวะ สีตัสสะ ปะฏิฆาตายะ,</span>
+            <span class="chant-line pali">อุณ์หัสสะ ปะฏิฆาตายะ,</span>
+            <span class="chant-line pali">ฑังสะมะกะสะวาตาตะปะสิริงสะปะสัมผัสสานัง ปะฏิฆาตายะ,</span>
+            <span class="chant-line pali">ยาวะเทวะ หิริโกปินะปะฏิจฉาทะนัตถัง ฯ</span>
+            <span class="chant-line pali"> </span>
+            <span class="chant-line pali">ปะฏิสังขา โยนิโส ปิณฑะปาตัง ปะฏิเสวามิ,</span>
+            <span class="chant-line pali">เนวะ ทะวายะ, นะ มะทายะ, นะ มัณฑะนายะ, นะ วิภูสะนายะ,</span>
+            <span class="chant-line pali">ยาวะเทวะ อิมัสสะ กายัสสะ ฐิติยา ยาปะนายะ,</span>
+            <span class="chant-line pali">วิหิงสุปะระติยา พ๎รัห์มะจะริยานุคคะหายะ,</span>
+            <span class="chant-line pali">อิติ ปุราณัญจะ เวทะนัง ปะฏิหังขามิ,</span>
+            <span class="chant-line pali">นะวัญจะ เวทะนัง นะ อุปปาเทสสามิ,</span>
+            <span class="chant-line pali">ยาต๎รา จะ เม ภะวิสสะติ อะนะวัชชะตา จะ ผาสุวิหาโร จาติ ฯ</span>
+            <span class="chant-line pali"> </span>
+            <span class="chant-line pali">ปะฏิสังขา โยนิโส เสนาสะนัง ปะฏิเสวามิ,</span>
+            <span class="chant-line pali">ยาวะเทวะ สีตัสสะ ปะฏิฆาตายะ,</span>
+            <span class="chant-line pali">อุณ์หัสสะ ปะฏิฆาตายะ,</span>
+            <span class="chant-line pali">ฑังสะมะกะสะวาตาตะปะสิริงสะปะสัมผัสสานัง ปะฏิฆาตายะ,</span>
+            <span class="chant-line pali">ยาวะเทวะ อุตุปะริสสะยะวิโนทะนะปะฏิสัลลานารามัตถัง ฯ</span>
+            <span class="chant-line pali"> </span>
+            <span class="chant-line pali">ปะฏิสังขา โยนิโส คิลานะปัจจะยะเภสัชชะปะริกขารัง ปะฏิเสวามิ,</span>
+            <span class="chant-line pali">ยาวะเทวะ อุปปันนานัง เวทะยิตานัง ทุกขานัง ปะฏิฆาตายะ,</span>
+            <span class="chant-line pali">อัพ๎ยาปัชฌะปะระมะตายาติ ฯ</span>
+          </div>
+        </div>
+
+        <div class="translation-wrap">
+          <div class="translation-body">
+            <div class="translation-text">
+              <p><strong>เชิญเถิด เราทั้งหลายจงกล่าวบทพิจารณาปัจจัยสี่ในขณะนั้นเถิด</strong></p><br>
+              <p>เราย่อมพิจารณาโดยแยบคายแล้วนุ่งห่มจีวร, เพียงเพื่อกำจัดความหนาว, เพื่อกำจัดความร้อน, เพื่อกำจัดสัมผัสจากเหลือบ ยุง ลม แดด และสัตว์เลื้อยคลาน, เพียงเพื่อปิดบังอวัยวะที่น่าละอายเท่านั้น</p><br>
+              <p>เราย่อมพิจารณาโดยแยบคายแล้วฉันบิณฑบาต, ไม่ใช่เพื่อเล่น ไม่ใช่เพื่อมัวเมา ไม่ใช่เพื่อประดับ ไม่ใช่เพื่อตกแต่ง, เพียงเพื่อให้กายนี้ตั้งอยู่ได้ เพื่อยังอัตภาพให้เป็นไป เพื่อบรรเทาความลำบาก เพื่ออนุเคราะห์พรหมจรรย์</p><br>
+              <p>เราย่อมพิจารณาโดยแยบคายแล้วใช้สอยเสนาสนะ, เพียงเพื่อกำจัดความหนาว เพื่อกำจัดความร้อน เพื่อกำจัดสัมผัสจากเหลือบ ยุง ลม แดด และสัตว์เลื้อยคลาน, เพียงเพื่อบรรเทาอันตรายจากดินฟ้าอากาศ และเพื่อได้รับความยินดีในการหลีกเร้นเท่านั้น</p><br>
+              <p>เราย่อมพิจารณาโดยแยบคายแล้วบริโภคคิลานปัจจัยเภสัชบริขาร, เพียงเพื่อกำจัดทุกขเวทนาที่เกิดขึ้นแล้ว, เพื่อความเป็นผู้ไม่มีพยาธิเป็นอย่างยิ่ง</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ─── CARD 2 ─── -->
+      <article class="chant-card" data-card="c2" id="card-c2">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-number">บทที่ ๒ · Morning ๒</div>
+            <h3 class="card-title">พุทธาภิถุติ</h3>
+            <p class="card-subtitle">บทสรรเสริญพระพุทธเจ้า</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn-action btn-karaoke" onclick="toggleKaraoke('c2',this)">🎵 คาราโอเกะ</button>
+            <button class="btn-action btn-translate" onclick="toggleTranslate(this)"><span class="btn-icon">▾</span> คำแปล</button>
+          </div>
+        </div>
+
+        <div class="yt-panel" id="ytp-c2">
+          <div class="yt-url-row">
+            <span class="yt-url-label">▶ YouTube:</span>
+            <input class="yt-url-input" id="ytu-c2" type="text" placeholder="วาง URL YouTube ที่นี่">
+            <button class="btn-yt-load" onclick="loadYT('c2')">โหลดวิดีโอ</button>
+          </div>
+          <div class="yt-embed-wrap" id="ytw-c2">
+            <iframe id="ytf-c2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p class="yt-tip">💡 เปิดวิดีโอก่อน แล้วกด "เริ่มสวด" — ไฮไลต์จะเดินตามเสียงสวดครับ</p>
+        </div>
+
+        <div class="karaoke-controls" id="kc-c2">
+          <span class="kc-label">⏱ ความเร็ว:</span>
+          <div class="kc-speed-group">
+            <button class="btn-speed"       onclick="setSpeed('c2',3500,this)">ช้า</button>
+            <button class="btn-speed active" onclick="setSpeed('c2',2500,this)">กลาง</button>
+            <button class="btn-speed"       onclick="setSpeed('c2',1600,this)">เร็ว</button>
+          </div>
+          <div class="kc-sep"></div>
+          <button class="btn-play-stop" id="pb-c2" onclick="togglePlay('c2')">▶ เริ่มสวด</button>
+          <button class="btn-reset"           onclick="resetKaraoke('c2')">↺ รีเซ็ต</button>
+          <div class="kc-sep"></div>
+          <div class="kc-progress-group">
+            <div class="kc-progress-bar"><div class="kc-progress-fill" id="pf-c2"></div></div>
+            <span class="kc-counter" id="pc-c2">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="chant-text" id="ln-c2">
+            <span class="chant-line hl-bold">หันทะ มะยัง พุทธาภิถุติง กะโรมะ เส ฯ</span>
+            <span class="chant-line pali"> </span>
+            <span class="chant-line pali">โย โส ตะถาคะโต อะระหัง สัมมาสัมพุทโธ,</span>
+            <span class="chant-line pali">วิชชาจะระณะสัมปันโน, สุคะโต, โลกะวิทู,</span>
+            <span class="chant-line pali">อะนุตตะโร ปุริสะทัมมะสาระถิ,</span>
+            <span class="chant-line pali">สัตถา เทวะมะนุสสานัง, พุทโธ, ภะคะวา ฯ</span>
+            <span class="chant-line pali"> </span>
+            <span class="chant-line pali">โย อิมัง โลกัง สะเทวะกัง สะมาระกัง สะพ๎รัห์มะกัง,</span>
+            <span class="chant-line pali">สัสสะมะณะพ๎ราห์มะณิง ปะชัง สะเทวะมะนุสสัง,</span>
+            <span class="chant-line pali">สะยัง อะภิญญา สัจฉิกัต๎วา ปะเวเทสิ ฯ</span>
+            <span class="chant-line pali"> </span>
+            <span class="chant-line pali">โย ธัมมัง เทเสสิ อาทิกัล๎ยาณัง,</span>
+            <span class="chant-line pali">มัชเฌกัล๎ยาณัง, ปะริโยสานะกัล๎ยาณัง,</span>
+            <span class="chant-line pali">สาตถัง สะพ๎ยัญชะนัง เกวะละปะริปุณณัง ปะริสุทธัง</span>
+            <span class="chant-line pali">พ๎รัห์มะจะริยัง ปะกาเสสิ ฯ</span>
+            <span class="chant-line pali"> </span>
+            <span class="chant-line hl-bold">ตะมะหัง ภะคะวันตัง อะภิปูชะยามิ,</span>
+            <span class="chant-line hl-bold">ตะมะหัง ภะคะวันตัง สิระสา นะมามิ ฯ</span>
+          </div>
+        </div>
+
+        <div class="translation-wrap">
+          <div class="translation-body">
+            <div class="translation-text">
+              <p><strong>เชิญเถิด เราทั้งหลายจงกระทำการสรรเสริญพระพุทธเจ้าเถิด</strong></p><br>
+              <p>พระตถาคตพระองค์ใด เป็นพระอรหันต์ ตรัสรู้ชอบด้วยพระองค์เอง, ทรงถึงพร้อมด้วยวิชชาและจรณะ, เสด็จไปดีแล้ว, ทรงรู้แจ้งโลก, ทรงเป็นสารถีฝึกบุรุษที่ควรฝึกได้อย่างไม่มีใครยิ่งกว่า, ทรงเป็นศาสดาของเทวดาและมนุษย์ทั้งหลาย, ทรงเป็นผู้ตื่น ผู้เบิกบาน ผู้มีโชค</p><br>
+              <p>พระตถาคตพระองค์ใด ทรงทำให้แจ้งด้วยพระปัญญาอันยิ่งเอง แล้วทรงประกาศโลกนี้พร้อมทั้งเทวดา มาร พรหม หมู่สัตว์พร้อมทั้งสมณพราหมณ์ เทวดาและมนุษย์ให้รู้ตาม</p><br>
+              <p>พระตถาคตพระองค์ใด ทรงแสดงธรรมงามในเบื้องต้น งามในท่ามกลาง งามในที่สุด, ทรงประกาศพรหมจรรย์พร้อมทั้งอรรถะ พร้อมทั้งพยัญชนะ บริสุทธิ์บริบูรณ์สิ้นเชิง</p><br>
+              <p><strong>ข้าพเจ้าขอบูชาอย่างยิ่งซึ่งพระผู้มีพระภาคเจ้าพระองค์นั้น,<br>ข้าพเจ้าขอนอบน้อมพระผู้มีพระภาคเจ้าพระองค์นั้นด้วยเศียรเกล้า</strong></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section><!-- /morning -->
+
+    <section id="panel-evening" class="section-panel">
+      <div class="section-heading"><p class="eyebrow">ทำวัตรเย็น · Evening Chanting</p><h2>บทสวดมนต์ภาคเย็น</h2><div class="ornament-line">❧</div></div>
+      <div class="coming-soon"><div class="cs-icon">🌙</div><h3>กำลังเพิ่มบทสวดมนต์ภาคเย็น</h3><p>โปรดติดตามการอัปเดตเร็วๆ นี้</p></div>
+    </section>
+    <section id="panel-special" class="section-panel">
+      <div class="section-heading"><p class="eyebrow">บทพิเศษ · Special Chanting</p><h2>บทสวดมนต์พิเศษ</h2><div class="ornament-line">❧</div></div>
+      <div class="coming-soon"><div class="cs-icon">✨</div><h3>กำลังเพิ่มบทสวดมนต์พิเศษ</h3><p>โปรดติดตามการอัปเดตเร็วๆ นี้</p></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer"><span>วัดสวนพุทธธรรมคุณ</span> · หนังสือทำวัตรสวดมนต์ · สงวนลิขสิทธิ์</footer>
+
+</div></div><!-- /inner-frame /page-frame -->
+
+<script>
+// ══════════════════════════════════════════
+//  TABLE OF CONTENTS
+// ══════════════════════════════════════════
+function toggleTOC(heading) {
+  const body = document.getElementById('toc-body');
+  const icon = heading.querySelector('.toc-toggle-icon');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  icon.classList.toggle('open', !isOpen);
+}
+
+// ══════════════════════════════════════════
+//  YOUTUBE HELPER
+// ══════════════════════════════════════════
+function extractYTId(url) {
+  url = url.trim();
+  const patterns = [
+    /youtu\.be\/([^?&\s]+)/,
+    /youtube\.com\/watch\?.*v=([^&\s]+)/,
+    /youtube\.com\/embed\/([^?&\s]+)/,
+    /youtube\.com\/shorts\/([^?&\s]+)/,
+  ];
+  for (const p of patterns) {
+    const m = url.match(p);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+function loadYT(id) {
+  const input = document.getElementById('ytu-' + id);
+  const wrap  = document.getElementById('ytw-' + id);
+  const frame = document.getElementById('ytf-' + id);
+  const vid   = extractYTId(input.value);
+
+  if (!vid) {
+    input.style.borderColor = '#e53935';
+    input.title = 'ไม่พบ Video ID — กรุณาตรวจสอบ URL';
+    return;
+  }
+  input.style.borderColor = '#4CAF50';
+  input.title = 'โหลดวิดีโอสำเร็จ ✓';
+
+  // embed with modest branding + no related
+  frame.src = `https://www.youtube-nocookie.com/embed/${vid}?rel=0&modestbranding=1`;
+  wrap.classList.add('show');
+
+  // scroll embed into view
+  setTimeout(() => wrap.scrollIntoView({ behavior:'smooth', block:'nearest' }), 150);
+}
+
+// ══════════════════════════════════════════
+//  TAB SWITCH
+// ══════════════════════════════════════════
+function switchTab(id, btn) {
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ══════════════════════════════════════════
+//  TRANSLATE
+// ══════════════════════════════════════════
+function toggleTranslate(btn) {
+  const wrap   = btn.closest('.chant-card').querySelector('.translation-wrap');
+  const isOpen = wrap.classList.contains('open');
+  wrap.classList.toggle('open', !isOpen);
+  btn.classList.toggle('active', !isOpen);
+  btn.setAttribute('aria-expanded', String(!isOpen));
+  if (!isOpen) setTimeout(() => wrap.scrollIntoView({ behavior:'smooth', block:'nearest' }), 300);
+}
+
+// ══════════════════════════════════════════
+//  KARAOKE
+// ══════════════════════════════════════════
+const KS = {}; // state map
+
+function ks(id) {
+  if (!KS[id]) KS[id] = { on:false, playing:false, cur:-1, timer:null, speed:2500, lines:[] };
+  return KS[id];
+}
+
+function toggleKaraoke(id, btn) {
+  const s = ks(id);
+  s.on = !s.on;
+  btn.classList.toggle('active', s.on);
+
+  document.getElementById('ytp-' + id).classList.toggle('show', s.on);
+  document.getElementById('kc-'  + id).classList.toggle('show', s.on);
+
+  if (s.on) {
+    s.lines = [...document.querySelectorAll(`#ln-${id} .chant-line`)]
+                .filter(el => el.textContent.trim() !== '');
+    updateCounter(id);
+    setTimeout(() => document.getElementById('kc-' + id).scrollIntoView({ behavior:'smooth', block:'nearest' }), 120);
+  } else {
+    stopAll(id);
+    resetKaraoke(id);
+  }
+}
+
+function setSpeed(id, ms, btn) {
+  const s = ks(id);
+  s.speed = ms;
+  document.getElementById('kc-' + id).querySelectorAll('.btn-speed')
+    .forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (s.playing) { clearInterval(s.timer); startInterval(id); }
+}
+
+function togglePlay(id) {
+  ks(id).playing ? pauseKaraoke(id) : startKaraoke(id);
+}
+
+function startKaraoke(id) {
+  const s = ks(id);
+  if (!s.lines.length) return;
+  s.playing = true;
+  updateBtn(id);
+  if (s.cur < 0) { s.cur = 0; highlight(id); }
+  startInterval(id);
+}
+
+function startInterval(id) {
+  const s = ks(id);
+  s.timer = setInterval(() => {
+    s.cur++;
+    if (s.cur >= s.lines.length) finish(id);
+    else highlight(id);
+  }, s.speed);
+}
+
+function pauseKaraoke(id) {
+  const s = ks(id);
+  s.playing = false;
+  clearInterval(s.timer);
+  updateBtn(id);
+}
+
+function stopAll(id) {
+  const s = ks(id);
+  s.playing = false;
+  clearInterval(s.timer);
+}
+
+function finish(id) {
+  const s = ks(id);
+  clearInterval(s.timer);
+  s.playing = false;
+  s.cur = s.lines.length - 1;
+  updateBtn(id);
+  updateCounter(id);
+  document.getElementById('pf-' + id).style.width = '100%';
+}
+
+function resetKaraoke(id) {
+  stopAll(id);
+  ks(id).cur = -1;
+  document.querySelectorAll(`#ln-${id} .chant-line`)
+    .forEach(el => el.classList.remove('karaoke-active','karaoke-done'));
+  updateBtn(id);
+  updateCounter(id);
+  const pf = document.getElementById('pf-' + id);
+  if (pf) pf.style.width = '0%';
+}
+
+function highlight(id) {
+  const s   = ks(id);
+  const idx = s.cur;
+  s.lines.forEach((el, i) => {
+    el.classList.remove('karaoke-active','karaoke-done');
+    if (i < idx)  el.classList.add('karaoke-done');
+    if (i === idx) el.classList.add('karaoke-active');
+  });
+  s.lines[idx]?.scrollIntoView({ behavior:'smooth', block:'center' });
+  updateCounter(id);
+  document.getElementById('pf-' + id).style.width = ((idx + 1) / s.lines.length * 100) + '%';
+}
+
+function updateBtn(id) {
+  const s   = ks(id);
+  const btn = document.getElementById('pb-' + id);
+  if (!btn) return;
+  if (s.playing) { btn.textContent = '⏸ หยุดชั่วคราว'; btn.classList.add('playing'); }
+  else           { btn.textContent = s.cur >= 0 ? '▶ สวดต่อ' : '▶ เริ่มสวด'; btn.classList.remove('playing'); }
+}
+
+function updateCounter(id) {
+  const s  = ks(id);
+  const el = document.getElementById('pc-' + id);
+  if (el) el.textContent = (s.cur < 0 ? 0 : s.cur + 1) + ' / ' + s.lines.length;
+}
+
+// ══════════════════════════════════════════
+//  SCROLL PROGRESS
+// ══════════════════════════════════════════
+const spBar = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  spBar.style.width = (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+}, { passive:true });
+
+// ══════════════════════════════════════════
+//  PARTICLES
+// ══════════════════════════════════════════
+(function(){
+  const c = document.getElementById('particles');
+  for (let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className='particle';
+    const sz = 1.5 + Math.random()*2.5;
+    p.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;--d:${14+Math.random()*20}s;--dl:-${Math.random()*20}s`;
+    c.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>
